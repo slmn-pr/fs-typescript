@@ -1,0 +1,26 @@
+{
+  "name": "healthapp",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/slmn-pr/fs-typescript#readme",
+  "bugs": {
+    "url": "https://github.com/slmn-pr/fs-typescript/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/slmn-pr/fs-typescript.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "tsc": "tsc --noEmit",
+    "calculateBmi": "tsx src/bmiCalculator.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
