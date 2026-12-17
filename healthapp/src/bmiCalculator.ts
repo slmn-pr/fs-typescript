@@ -15,4 +15,21 @@ const calculateBmi = (height: number, weight: number): BmiCategory => {
   }
 };
 
-console.log(calculateBmi(180, 74));
+const args = process.argv.slice(2);
+
+if (args.length !== 2) {
+  throw new Error("Please provide height and weight.");
+}
+
+const height = Number(args[0]);
+const weight = Number(args[1]);
+
+if (!Number.isFinite(height) || !Number.isFinite(weight)) {
+  throw new Error("Height and weight must be valid numbers.");
+}
+
+if (height <= 0 || weight <= 0) {
+  throw new Error("Height and weight must be positive.");
+}
+
+console.log(calculateBmi(height, weight));
