@@ -17,7 +17,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "tsc": "tsc --noEmit",
-    "calculateBmi": "tsx src/bmiCalculator.ts"
+    "calculateBmi": "tsx src/bmiCalculator.ts",
+    "calculateExercises": "tsx src/exerciseCalculator.ts"
   },
   "devDependencies": {
     "tsx": "^4.23.16",
