@@ -1,0 +1,13 @@
+GET http://localhost:3003/hello
+
+### Bmi calc (Normal range)
+GET http://localhost:3003/bmi?height=180&weight=72
+
+### Bmi calc (Underweight)
+GET http://localhost:3003/bmi?height=180&weight=50
+
+### Bmi calc (400 status code)
+GET http://localhost:3003/bmi?height=abc&weight=72
+
+### Bmi calc (400 status code)
+GET http://localhost:3003/bmi?height=180

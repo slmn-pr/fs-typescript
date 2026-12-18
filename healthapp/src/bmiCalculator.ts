@@ -1,6 +1,6 @@
-type BmiCategory = "Underweight" | "Normal range" | "Overweight" | "Obese";
+import { BmiCategory } from "./types.ts";
 
-const calculateBmi = (height: number, weight: number): BmiCategory => {
+export const calculateBmi = (height: number, weight: number): BmiCategory => {
   const heightInMeters = height / 100;
   const bmi = weight / (heightInMeters * heightInMeters);
 
@@ -15,21 +15,24 @@ const calculateBmi = (height: number, weight: number): BmiCategory => {
   }
 };
 
-const args = process.argv.slice(2);
+if (process.argv[1] === import.meta.filename) {
+  // do not run this code if module is imported
+  const args = process.argv.slice(2);
 
-if (args.length !== 2) {
-  throw new Error("Please provide height and weight.");
+  if (args.length !== 2) {
+    throw new Error("Please provide height and weight.");
+  }
+
+  const height = Number(args[0]);
+  const weight = Number(args[1]);
+
+  if (!Number.isFinite(height) || !Number.isFinite(weight)) {
+    throw new Error("Height and weight must be valid numbers.");
+  }
+
+  if (height <= 0 || weight <= 0) {
+    throw new Error("Height and weight must be positive.");
+  }
+
+  console.log(calculateBmi(height, weight));
 }
-
-const height = Number(args[0]);
-const weight = Number(args[1]);
-
-if (!Number.isFinite(height) || !Number.isFinite(weight)) {
-  throw new Error("Height and weight must be valid numbers.");
-}
-
-if (height <= 0 || weight <= 0) {
-  throw new Error("Height and weight must be positive.");
-}
-
-console.log(calculateBmi(height, weight));
