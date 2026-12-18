@@ -11,3 +11,29 @@ GET http://localhost:3003/bmi?height=abc&weight=72
 
 ### Bmi calc (400 status code)
 GET http://localhost:3003/bmi?height=180
+
+### Exercises
+POST http://localhost:3003/exercises
+Content-Type: application/json
+
+{
+  "daily_exercises": [1, 0, 2, 0, 3, 0, 2.5],
+  "target": 2.5
+}
+
+### Exercises (Bad request)
+POST http://localhost:3003/exercises
+Content-Type: application/json
+
+{
+    "daily_exercises": [1, 2, 3]
+}
+
+### Exercises (Invalid data)
+POST http://localhost:3003/exercises
+Content-Type: application/json
+
+{
+  "daily_exercises": [1, 2, "abc"],
+  "target": 2.5
+}

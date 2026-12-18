@@ -10,7 +10,7 @@ interface ExerciseResult {
 
 type ExerciseInput = number[];
 
-const calculateExercises = (
+export const calculateExercises = (
   dailyExerciseHours: ExerciseInput,
   target: number,
 ): ExerciseResult => {
@@ -40,21 +40,25 @@ const calculateExercises = (
   };
 };
 
-const args = process.argv.slice(2);
+if (process.argv[1] === import.meta.filename) {
+  const args = process.argv.slice(2);
 
-if (args.length < 2) {
-  throw new Error("Please provide a target and at least one exercise value.");
+  if (args.length < 2) {
+    throw new Error("Please provide a target and at least one exercise value.");
+  }
+
+  const target = Number(args[0]);
+  const dailyExerciseHours = args.slice(1).map(Number);
+
+  if (!Number.isFinite(target) || target <= 0) {
+    throw new Error("Target must be a positive number.");
+  }
+
+  if (
+    dailyExerciseHours.some((hours) => !Number.isFinite(hours) || hours < 0)
+  ) {
+    throw new Error("Exercise hours must be valid non-negative numbers.");
+  }
+
+  console.log(calculateExercises(dailyExerciseHours, target));
 }
-
-const target = Number(args[0]);
-const dailyExerciseHours = args.slice(1).map(Number);
-
-if (!Number.isFinite(target) || target <= 0) {
-  throw new Error("Target must be a positive number.");
-}
-
-if (dailyExerciseHours.some((hours) => !Number.isFinite(hours) || hours < 0)) {
-  throw new Error("Exercise hours must be valid non-negative numbers.");
-}
-
-console.log(calculateExercises(dailyExerciseHours, target));
