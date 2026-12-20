@@ -3,3 +3,6 @@ GET http://localhost:3001/api/ping
 
 ### Get Diagnoses
 GET http://localhost:3001/api/diagnoses
+
+### Get Patients
+GET http://localhost:3001/api/patients
