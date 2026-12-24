@@ -59,3 +59,27 @@ POST http://localhost:3001/api/patients
 Content-Type: application/json
 
 {}
+
+### Add Patient - Empty Name
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "",
+  "dateOfBirth": "1986-07-09",
+  "ssn": "090786-122X",
+  "gender": "male",
+  "occupation": "Police Officer"
+}
+
+### Add Patient - Empty Occupation
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "dateOfBirth": "1986-07-09",
+  "ssn": "090786-122X",
+  "gender": "male",
+  "occupation": ""
+}

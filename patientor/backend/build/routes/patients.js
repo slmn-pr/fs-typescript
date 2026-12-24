@@ -5,26 +5,29 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const patientService_1 = __importDefault(require("../services/patientService"));
-const utils_1 = require("../utils");
+const zod_1 = __importDefault(require("zod"));
+const types_1 = require("../types");
+const patientSchema = zod_1.default.object({
+    name: zod_1.default.string().trim().min(1),
+    gender: zod_1.default.enum(Object.values(types_1.Gender)),
+    dateOfBirth: zod_1.default.string().refine((date) => !isNaN(Date.parse(date)), {
+        message: "Invalid date of birth",
+    }),
+    ssn: zod_1.default.string().trim().min(1),
+    occupation: zod_1.default.string().trim().min(1),
+});
 const router = express_1.default.Router();
 router.get("/", (_req, res) => {
-    res.send({
-        data: patientService_1.default.getPatients(),
-    });
+    res.send(patientService_1.default.getPatients());
 });
 router.post("/", (req, res) => {
-    try {
-        const newPatient = (0, utils_1.toNewPatient)(req.body);
-        const addedPatient = patientService_1.default.addPatient(newPatient);
-        res.status(201).send({
-            data: addedPatient,
+    const result = patientSchema.safeParse(req.body);
+    if (!result.success) {
+        return res.status(400).send({
+            error: result.error.issues,
         });
     }
-    catch (error) {
-        const errorMessage = error instanceof Error ? error.message : "Something went wrong";
-        res.status(400).send({
-            error: errorMessage,
-        });
-    }
+    const addedPatient = patientService_1.default.addPatient(result.data);
+    return res.status(201).send(addedPatient);
 });
 exports.default = router;
