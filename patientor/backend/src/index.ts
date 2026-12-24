@@ -8,7 +8,7 @@ app.use(express.json());
 app.use(cors());
 
 app.get("/api/ping", (_request, response) => {
-  response.send({ pong: "pong" });
+  response.send("pong");
 });
 
 app.use("/api/diagnoses", diagnosesRouter);

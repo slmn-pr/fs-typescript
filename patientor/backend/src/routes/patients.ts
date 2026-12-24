@@ -29,7 +29,7 @@ router.post("/", (req, res) => {
 
   const addedPatient = patientService.addPatient(result.data);
 
-  return res.status(201).send(addedPatient);
+  return res.status(200).send(addedPatient);
 });
 
 export default router;
