@@ -13,9 +13,6 @@ app.use((0, cors_1.default)());
 app.get("/api/ping", (_request, response) => {
     response.send({ pong: "pong" });
 });
-app.get("/api/patients", (_request, response) => {
-    response.send({ data: [] });
-});
 app.use("/api/diagnoses", diagnoses_1.default);
 app.use("/api/patients", patients_1.default);
 const PORT = process.env.PORT || 3001;

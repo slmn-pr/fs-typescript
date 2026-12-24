@@ -1,4 +1,4 @@
-
+### Ping
 GET http://localhost:3001/api/ping
 
 ### Get Diagnoses
@@ -6,3 +6,56 @@ GET http://localhost:3001/api/diagnoses
 
 ### Get Patients
 GET http://localhost:3001/api/patients
+
+### Add Patient - Valid Data
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "John McClane",
+  "dateOfBirth": "1986-07-09",
+  "ssn": "090786-122X",
+  "gender": "male",
+  "occupation": "Police Officer"
+}
+
+### Add Patient - Invalid Gender
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "dateOfBirth": "1990-05-15",
+  "ssn": "150590-123A",
+  "gender": "invalid",
+  "occupation": "Engineer"
+}
+
+### Add Patient - Missing Field
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "Jane Doe",
+  "dateOfBirth": "1990-05-15",
+  "ssn": "150590-123A",
+  "gender": "female"
+}
+
+### Add Patient - Invalid Date
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "dateOfBirth": "not-a-date",
+  "ssn": "123456-789A",
+  "gender": "male",
+  "occupation": "Developer"
+}
+
+### Add Patient - Empty Body
+POST http://localhost:3001/api/patients
+Content-Type: application/json
+
+{}
